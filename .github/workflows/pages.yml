@@ -13,9 +13,7 @@ env:
   DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write   # 公開用の gh-pages ブランチを更新するため
 
 concurrency:
   group: pages
@@ -24,9 +22,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,9 +53,12 @@ jobs:
           mkdir -p _site
           cp -r index.html data _site/
           [ -d assets ] && cp -r assets _site/ || true
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: gh-pages ブランチに公開
+        # Settings の変更なしで公開できるよう、gh-pages ブランチへ書き出す方式
+        run: |
+          cd _site
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "公開 $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

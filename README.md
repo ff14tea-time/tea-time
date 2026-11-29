@@ -13,14 +13,14 @@ GitHub Actions(`.github/workflows/pages.yml`)が30分ごとに動き、
 
 1. 公式Lodestoneのフィードを取得して `data/lodestone.json` を作る(`scripts/fetch-lodestone.mjs`)
 2. 必要なら Discord に通知する(`scripts/notify-discord.mjs`)
-3. サイトを GitHub Pages に公開する
+3. サイトを `gh-pages` ブランチに書き出して GitHub Pages で公開する
 
 サーバー代はかかりません。時刻計算はサイトと通知で `assets/ff14time.js` を共有しています。
 
 ## 初回セットアップ(1回だけ)
 
-1. **このブランチを `main` にマージ**する(ワークフローは `main` でだけ動きます)
-2. **GitHub Pages を有効化**:リポジトリの Settings → Pages → Build and deployment の Source を「**GitHub Actions**」にする
+1. サイトはワークフローが `gh-pages` ブランチに書き出して公開します。もし表示されないときは、Settings → Pages の Source を「Deploy from a branch」/ ブランチ `gh-pages` ・ `/(root)` にしてください
+2. (Discord通知を使う場合)以下の 3〜5 を行う
 3. **Discord の Webhook を作る**:Discordで通知したいチャンネルの「チャンネルの編集」→「連携サービス」→「ウェブフック」→「新しいウェブフック」→「ウェブフックURLをコピー」
 4. **Webhook URL を GitHub に保存**:Settings → Secrets and variables → Actions → 「Secrets」タブ → New repository secret
    - Name: `DISCORD_WEBHOOK_URL` / Secret: コピーしたURL
