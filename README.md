@@ -1,4 +1,4 @@
-# tea time — FC支援端末
+# FC支援端末
 
 FF14 フリーカンパニー(Masamune / Mana)のメンバー用ツールです。
 

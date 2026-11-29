@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>tea time — FC支援端末</title>
+<title>FC支援端末</title>
 <meta name="description" content="FF14 フリーカンパニー(Masamune)のメンバー用ツール。リセット時刻、ハウジング抽選、メンテナンス、イベントカレンダー。">
 <meta name="theme-color" content="#c9c4ad">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,18 +184,6 @@ section{margin:1.1rem 0}
 .prog{height:6px;border:1px solid var(--ink);margin:.1rem 0 .5rem;background:var(--paper)}
 .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
 
-/* ---------- FC情報 ---------- */
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
-.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-size:.88rem}
-.info dt{color:var(--mute);font-size:.78rem}
-.info dt::before{content:"▸ "}
-.info dd{margin:0}
-.links{list-style:none;margin:0;padding:0}
-.links li{border-bottom:1px dashed var(--soft)}
-.links a{display:flex;justify-content:space-between;gap:.5rem;padding:.38rem .3rem;text-decoration:none;font-size:.88rem}
-.links a:hover{background:var(--ink);color:var(--paper)}
-.links a::after{content:"↗";font-family:var(--mono)}
-
 /* ---------- 支援ユニット(通信ウィンドウ) ---------- */
 #pod{position:fixed;left:16px;bottom:16px;z-index:60;max-width:min(24rem,calc(100vw - 32px));background:var(--ink);color:var(--paper);border:1px solid var(--ink);box-shadow:4px 4px 0 rgba(59,57,50,.35);transform:translateY(140%);transition:transform .35s ease}
 #pod.on{transform:none}
@@ -215,12 +203,11 @@ footer .st::before{content:"▮ ";animation:blink 1s steps(2) infinite}
 
 <header>
   <div class="wrap hd">
-    <a class="brand" href="#status"><b>tea time</b><small>MASAMUNE / MANA — FC支援端末</small></a>
+    <a class="brand" href="#status"><b>FC支援端末</b><small>MASAMUNE / MANA</small></a>
     <nav aria-label="セクション"><ul>
       <li><a href="#status">ステータス</a></li>
       <li><a href="#calendar">カレンダー</a></li>
       <li><a href="#checklist">チェックリスト</a></li>
-      <li><a href="#fc">FC情報</a></li>
     </ul></nav>
   </div>
 </header>
@@ -273,28 +260,6 @@ footer .st::before{content:"▮ ";animation:blink 1s steps(2) infinite}
       <form class="add" data-kind="weekly"><input placeholder="項目を追加" aria-label="ウィークリーに項目を追加" maxlength="40"><button class="btn" type="submit">追加</button></form></div>
   </section>
 
-  <h2 class="sec-title" id="fc">FREE COMPANY <span>FC情報</span></h2>
-  <section class="info" aria-label="FC情報">
-    <div class="panel"><h2>基本データ</h2>
-      <dl>
-        <dt>ワールド</dt><dd>Masamune(Mana DC)</dd>
-        <dt>FCハウス</dt><dd>ミスト・ヴィレッジ 26区 50番地 [S]</dd>
-        <dt>マスター</dt><dd>Masa Shimagtr</dd>
-        <dt>連絡</dt><dd>Discord / CWLS(VCなし)</dd>
-      </dl>
-    </div>
-    <div class="panel"><h2>リンク</h2>
-      <ul class="links">
-        <li><a href="https://jp.finalfantasyxiv.com/lodestone/news/" target="_blank" rel="noopener">公式 お知らせ(Lodestone)</a></li>
-        <li><a href="https://jp.finalfantasyxiv.com/lodestone/worldstatus/" target="_blank" rel="noopener">ワールドステータス</a></li>
-        <li><a href="https://jp.finalfantasyxiv.com/lodestone/community_finder/371f305c68bc4b303c7746a964072bd700c9787e/" target="_blank" rel="noopener">コミュニティファインダー</a></li>
-        <li><a href="https://ff14.dahliris.com/house-search/world/Masamune" target="_blank" rel="noopener">ハウジング 空き地検索(Masamune)</a></li>
-      </ul>
-    </div>
-    <div class="panel"><h2>FC予定の追加方法</h2>
-      <p class="note" style="margin:0">GitHub のリポジトリにある <span class="mono">data/fc-events.json</span> を編集すると、カレンダーとDiscordの「今日のまとめ」に反映されます(30分以内)。書き方はファイル内の説明を見てください。</p>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -305,7 +270,7 @@ footer .st::before{content:"▮ ";animation:blink 1s steps(2) infinite}
   </div>
 </footer>
 
-<div id="pod" role="status" aria-live="polite"><div class="ph"><span>◆ 支援ユニット TT-01</span><button type="button" id="pod-x" aria-label="閉じる">×</button></div><p id="pod-msg"></p></div>
+<div id="pod" role="status" aria-live="polite"><div class="ph"><span>◆ 支援ユニット</span><button type="button" id="pod-x" aria-label="閉じる">×</button></div><p id="pod-msg"></p></div>
 
 <script type="module">
 import * as T from "./assets/ff14time.js";
@@ -624,7 +589,7 @@ function renderAll() {
 }
 
 // ナビの現在地
-const secs = ["status", "calendar", "checklist", "fc"].map(id => document.getElementById(id));
+const secs = ["status", "calendar", "checklist"].map(id => document.getElementById(id));
 const navObs = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }, { rootMargin: "-40% 0px -55% 0px" });
