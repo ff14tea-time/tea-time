@@ -1,0 +1,66 @@
+# 30分ごとに: 公式Lodestoneの最新情報を取り込む → Discordへ通知 → GitHub Pages に公開
+# 初回だけ必要な設定は README.md を見てください。
+name: FCツール更新
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"   # 30分ごと(UTC)
+  workflow_dispatch:
+
+env:
+  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 公式Lodestoneから取得
+        # 取得に失敗したときは、リポジトリにある data/lodestone.json のまま公開する
+        run: node scripts/fetch-lodestone.mjs || echo "::warning::Lodestoneの取得に失敗したため保存データで公開します"
+      - name: 通知の送信記録を読み込む
+        uses: actions/cache/restore@v4
+        with:
+          path: .notify-state.json
+          key: notify-state-${{ github.run_id }}
+          restore-keys: notify-state-
+      - name: Discordへ通知
+        if: ${{ env.DISCORD_WEBHOOK_URL != '' }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/notify-discord.mjs
+      - name: 通知の送信記録を保存
+        if: ${{ always() && hashFiles('.notify-state.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .notify-state.json
+          key: notify-state-${{ github.run_id }}
+      - name: 公開用ファイルをまとめる
+        run: |
+          mkdir -p _site
+          cp -r index.html data _site/
+          [ -d assets ] && cp -r assets _site/ || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
