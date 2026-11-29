@@ -1,6 +1,6 @@
-# fortune luck Cat — FC支援端末
+# FC支援端末
 
-FF14 フリーカンパニー「fortune luck Cat «LCT»」(Masamune / Mana)のメンバー用ツールです。
+FF14 フリーカンパニー(Masamune / Mana)のメンバー用ツールです。
 
 - **ステータス**:日本時間・エオルゼア時間、デイリー/GC納品/ウィークリー/ジャンボくじ/ファッションチェックまでのカウントダウン、ハウジング抽選の期間、メンテナンス警告
 - **イベントカレンダー**:公式イベント・メンテナンス(Lodestoneから自動取得)、FC予定、ハウジング抽選、定期リセットを月表示
@@ -26,7 +26,7 @@ GitHub Actions(`.github/workflows/pages.yml`)が30分ごとに動き、
    - Name: `DISCORD_WEBHOOK_URL` / Secret: コピーしたURL
    - ※URLを知っていれば誰でもそのチャンネルに投稿できるので、チャットやファイルには貼らないでください
 5. (任意)**サイトURLを通知に載せる**:同じ画面の「Variables」タブ → New repository variable
-   - Name: `SITE_URL` / Value: `https://ken198879.github.io/fortune-luck-cat/`
+   - Name: `SITE_URL` / Value: `https://ff14tea-time.github.io/tea-time/`
 6. Actions タブ → 「FCツール更新」→ **Run workflow** で一度手動実行して動作確認
 7. 公開されたURLを Discord のチャンネルにピン留め
 
