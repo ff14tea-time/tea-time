@@ -1,0 +1,45 @@
+# 公式Lodestoneの最新情報を取り込んで、GitHub Pages に公開する。
+# 初回だけ: リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください。
+name: サイト公開(Lodestone自動更新)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"   # 30分ごと(UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 公式Lodestoneから取得
+        # 取得に失敗したときは、リポジトリにある data/lodestone.json のまま公開する
+        run: node scripts/fetch-lodestone.mjs || echo "::warning::Lodestoneの取得に失敗したため保存データで公開します"
+      - name: 公開用ファイルをまとめる
+        run: |
+          mkdir -p _site
+          cp -r index.html data _site/
+          [ -d assets ] && cp -r assets _site/ || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

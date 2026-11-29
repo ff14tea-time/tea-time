@@ -1,0 +1,77 @@
+{
+  "updatedAt": 1795944460216,
+  "maintenance": [
+    {
+      "title": "全ワールド メンテナンス作業のお知らせ(12/1)",
+      "start": 1796104800000,
+      "end": 1796119200000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f8176837f964270480a0491fefc6be47842ed8a8",
+      "game": true
+    },
+    {
+      "title": "モグステーション メンテナンス作業のお知らせ(12/1)",
+      "start": 1796108400000,
+      "end": 1796112000000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/e1fb15b5bf7ad46d4782ca268e4396f94354a1d0",
+      "game": false
+    }
+  ],
+  "events": [
+    {
+      "title": "エオルゼアカフェで「星芒祭」「降神祭」イベント実施決定！",
+      "start": 1797260400000,
+      "end": 1801407540000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/06cab388bfecf85e8ee161c92e02e2bde10eb50e",
+      "open": false
+    },
+    {
+      "title": "「モグモグ★コレクション ～天文に至る路 Part2～」12月1日（火）スタート！",
+      "start": 1796050800000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/479290132698ed3804031f11a016a46d516db018",
+      "open": false
+    },
+    {
+      "title": "「第94回 FFXIV PLL」12月4日（金）放送決定！",
+      "start": 1796310000000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/24840cb713392c9615cf58fde06dbd8f940a16e8",
+      "open": false
+    },
+    {
+      "title": "マウント「初代でぶチョコボ」が当たる！Xフォロー＆RPキャンペーン 第1弾実施！",
+      "start": 1794841200000,
+      "end": 1796050740000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/fe7427cabf032048c807a9376f34111b72efe8e8",
+      "open": false
+    },
+    {
+      "title": "闘獣練ランキング「シーズン1」は12月1日（火）13:59頃まで＆「シーズン2」開始日決定！",
+      "start": 1796101140000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/59e4b306e8d668117aa078ae14768bb4b89ada9a",
+      "open": false
+    },
+    {
+      "title": "『白銀のワンダラー』への冒険準備キャンペーン開催！",
+      "start": null,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/7e1c4366a70f9070b2019984e78988a177a1853a",
+      "open": true
+    },
+    {
+      "title": "『ファイナルファンタジーXIV』×『ファイナルファンタジーXVI』クロスオーバーイベント再演！",
+      "start": 1794988800000,
+      "end": 1796828340000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/fbefcdfb376b910a31040f6572c61c716b7e7dc2",
+      "open": false
+    },
+    {
+      "title": "クリスタルコンフリクト「シーズン21」閉幕＆「シーズン22」開幕！",
+      "start": null,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/bacfdc4ad48e7b4e2457605579c94d94fe47e8a5",
+      "open": true
+    }
+  ]
+}
