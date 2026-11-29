@@ -41,6 +41,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(201,196,173,.92);backdro
 .brand b{font-family:var(--mono);font-size:1.3rem;font-weight:400;letter-spacing:.08em}
 .brand b::before{content:"◆ ";font-size:.8em}
 .brand small{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--mute)}
+nav{margin-left:auto}
 nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav a{position:relative;display:block;text-decoration:none;font-size:.85rem;letter-spacing:.08em;padding:.3rem .8rem .3rem 1.3rem;overflow:hidden;isolation:isolate}
 nav a::before{content:"";position:absolute;left:.45rem;top:50%;width:.4rem;height:.4rem;margin-top:-.2rem;background:var(--ink);transition:background .2s}
@@ -203,7 +204,6 @@ footer .st::before{content:"▮ ";animation:blink 1s steps(2) infinite}
 
 <header>
   <div class="wrap hd">
-    <a class="brand" href="#status"><b>FC支援端末</b><small>MASAMUNE / MANA</small></a>
     <nav aria-label="セクション"><ul>
       <li><a href="#status">ステータス</a></li>
       <li><a href="#calendar">カレンダー</a></li>
