@@ -104,7 +104,7 @@ for (const embed of posts) {
   const r = await fetch(WEBHOOK, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ username: "fortune luck Cat 支援ユニット", embeds: [embed] }),
+    body: JSON.stringify({ username: "tea time 支援ユニット", embeds: [embed] }),
   });
   if (!r.ok) { console.error(`Discord 送信失敗: HTTP ${r.status}`); process.exitCode = 1; }
 }
