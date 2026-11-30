@@ -83,6 +83,18 @@ section{margin:1.1rem 0}
 .soon{color:var(--red);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 
+/* ---------- FCハウス カウントダウン ---------- */
+.hcd{margin-top:.9rem}
+.hcd-grid{display:grid;grid-template-columns:auto 1fr;gap:.4rem 2rem;align-items:center}
+@media (max-width:700px){.hcd-grid{grid-template-columns:1fr}}
+.hcd-num{font-family:var(--mono);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcd-num small{font-size:.45em;letter-spacing:.1em;margin:0 .15em 0 .05em}
+.hcd .prog{height:10px;margin:.15rem 0 .3rem}
+.hcd.done{background:var(--ink);color:var(--paper)}
+.hcd.done .note,.hcd.done .kv .k{color:var(--soft)}
+.hcd.done .kv{border-color:var(--soft)}
+.hcd.done>h2{background:var(--paper);color:var(--ink)}
+
 /* ---------- 上段 3パネル ---------- */
 .top3{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:.8rem;margin-top:.9rem}
 @media (max-width:900px){.top3{grid-template-columns:1fr 1fr}.top3>:last-child{grid-column:1/-1}}
@@ -226,6 +238,13 @@ footer .st::before{content:"▮ ";animation:blink 1s steps(2) infinite}
       <div class="chip"><small>ファッションチェック</small><b id="c-f">--</b><i id="c-fi">&nbsp;</i></div>
     </div>
 
+    <div class="panel hcd" id="hcd"><h2><span id="hcd-title">FCハウス購入 申込可能まで</span> <span class="sub" id="hcd-sub"></span></h2>
+      <div class="hcd-grid">
+        <div><div class="hcd-num" id="hcd-num" aria-live="off">--</div><div class="note" id="hcd-at"></div></div>
+        <div><div class="prog" aria-hidden="true"><i id="hcd-bar"></i></div><div class="note" id="hcd-pct"></div><div class="kv" id="hcd-kv"></div></div>
+      </div>
+    </div>
+
     <div class="top3">
       <div class="panel" id="housing"><h2>ハウジング抽選 <a class="sub" href="https://ff14.dahliris.com/house-search/world/Masamune" target="_blank" rel="noopener">空き地検索 ↗</a></h2><div id="h-body"></div></div>
       <div class="panel"><h2>これからの予定 <span class="sub">7日間</span></h2><div id="upcoming"></div></div>
@@ -308,10 +327,13 @@ const link = (text, url) => url ? el("a", { href: url, target: "_blank", rel: "n
 
 /* ================= データ ================= */
 let lode = { maintenance: [], events: [], updatedAt: 0 }, fcList = [], loadErr = "";
+let fcConf = { founded: "2026-11-30 22:00", houseEligibleHours: 720 };
 async function load() {
   const bust = "?t=" + Math.floor(Date.now() / 300000);
   const get = async u => { const r = await fetch(u + bust, { cache: "no-cache" }); if (!r.ok) throw new Error(u); return r.json(); };
-  const [a, b] = await Promise.allSettled([get("data/lodestone.json"), get("data/fc-events.json")]);
+  const [a, b, c] = await Promise.allSettled([get("data/lodestone.json"), get("data/fc-events.json"), get("data/fc.json")]);
+  if (c.status === "fulfilled") fcConf = { ...fcConf, ...c.value };
+  hcdDone = null;
   loadErr = "";
   if (a.status === "fulfilled") lode = a.value; else loadErr += "公式データ ";
   if (b.status === "fulfilled") fcList = b.value.events || []; else loadErr += "FC予定 ";
@@ -335,6 +357,7 @@ function tick() {
   set("#c-f", f.until - n, f.judging ? 6 * H : 0);
   $("#c-fi").textContent = f.judging ? "採点受付中・締切まで" : "次の採点開始まで";
   renderBanner(n);
+  renderHouseCountdown(n);
   if (T.dailyKey(n) !== ckDay || T.weeklyKey(n) !== ckWeek) renderChecklist();
 }
 
@@ -366,6 +389,55 @@ function renderHousing(n) {
   box.append(kv);
 }
 
+/* ================= FCハウス 申込可能までのカウントダウン ================= */
+function fcTimes() {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(fcConf.founded || "");
+  if (!m) return null;
+  const founded = T.jst(+m[1], +m[2], +m[3], +m[4], +m[5]);
+  const hours = +fcConf.houseEligibleHours || 720;
+  return { founded, hours, target: founded + hours * H };
+}
+function fcMilestones(from, to) {
+  const t = fcTimes(); if (!t) return [];
+  const out = [];
+  if (t.founded >= from && t.founded < to) out.push({ type: "fc", title: "FC設立", start: t.founded, end: null, place: "", memo: "", milestone: true });
+  if (t.target >= from && t.target < to) out.push({ type: "fc", title: "FCハウス申込 解禁", start: t.target, end: null, place: "", memo: `設立から${t.hours}時間`, milestone: true });
+  return out;
+}
+const p2 = v => String(v).padStart(2, "0");
+let hcdDone = null;
+function renderHouseCountdown(n) {
+  const t = fcTimes(), box = $("#hcd");
+  if (!t) { box.hidden = true; return; }
+  box.hidden = false;
+  const left = t.target - n, done = left <= 0;
+  const num = $("#hcd-num");
+  if (done) num.textContent = "申込可能";
+  else {
+    const d = Math.floor(left / D), h = Math.floor(left % D / H), mi = Math.floor(left % H / MIN), s = Math.floor(left % MIN / 1000);
+    num.replaceChildren(String(d), el("small", {}, "日"), `${p2(h)}:${p2(mi)}:${p2(s)}`);
+  }
+  const pct = Math.min(100, Math.max(0, (n - t.founded) / (t.target - t.founded) * 100));
+  $("#hcd-bar").style.width = pct + "%";
+  const passedH = Math.max(0, Math.floor((n - t.founded) / H));
+  $("#hcd-pct").textContent = done ? `設立から${t.hours}時間が経過しました` : `経過 ${pct.toFixed(1)}%(${Math.min(passedH, t.hours)} / ${t.hours}時間)・残り約${Math.ceil(left / H)}時間`;
+  if (hcdDone === done) return;   // 以下は状態が変わったときだけ描き直す
+  hcdDone = done;
+  box.classList.toggle("done", done);
+  $("#hcd-title").textContent = done ? "FCハウス購入 申込可能" : "FCハウス購入 申込可能まで";
+  $("#hcd-sub").textContent = `FC設立 ${T.fmtDate(t.founded)} ${T.fmtTime(t.founded)}`;
+  const tp = T.parts(t.target);
+  $("#hcd-at").textContent = `申込可能になる日時:${tp.y}.${p2(tp.mo)}.${p2(tp.d)}(${T.weekdayJa(tp.wd)}) ${T.fmtTime(t.target)}`;
+  // 解禁時点の抽選スケジュール
+  const kv = $("#hcd-kv"); kv.replaceChildren();
+  const at = T.housingAt(t.target);
+  let next = T.housingAt(at.end); if (next.kind !== "entry") next = T.housingAt(next.end);
+  kv.append(el("div", {}, el("span", { class: "k" }, "解禁時点の抽選"), el("span", {}, `${at.name} ${at.day}/${at.total}日目`)));
+  if (at.kind === "entry") kv.append(el("div", {}, el("span", { class: "k" }, "その応募期間"), el("span", {}, `〜${T.fmtDate(at.end - 1)}まで${at.day === at.total ? "(最終日)" : ""}`)));
+  kv.append(el("div", {}, el("span", { class: "k" }, at.kind === "entry" ? "次の応募期間" : "最初の応募期間"), el("span", {}, `${T.fmtDate(next.start)}〜${T.fmtDate(next.end - 1)}`)));
+  kv.append(el("div", { class: "note" }, "ほかにFCランクやメンバー数などの条件があります。抽選周期は自動計算のため、ゲーム内でも確認を。"));
+}
+
 /* ================= カレンダー用の予定一覧 ================= */
 const TYPES = [
   { id: "maint", label: "メンテナンス" },
@@ -384,7 +456,7 @@ function itemsIn(from, to) {
     const end = e.end ?? e.start + 1;
     if (end > from && e.start < to) out.push({ type: "event", title: e.title, start: e.start, end: e.end, url: e.url, allDay: !e.end && T.parts(e.start).h === 0 && T.parts(e.start).mi === 0 });
   }
-  out.push(...T.expandFcEvents(fcList, from, to));
+  out.push(...T.expandFcEvents(fcList, from, to), ...fcMilestones(from, to));
   // 定期イベント
   for (let t = T.dayStart(from); t < to; t += D) {
     const wd = T.parts(t).wd;
@@ -486,7 +558,7 @@ function renderUpcoming(n) {
   const rows = [];
   for (const m of lode.maintenance) if (m.game && m.end > n && m.start < n + 7 * D)
     rows.push({ at: m.start, node: el("div", { class: "item" }, el("div", { class: "l1" }, el("span", { class: "tag m" }, m.start <= n ? "実施中" : "メンテ"), el("span", {}, `${T.fmtDate(m.start)} ${T.fmtTime(m.start)}〜${T.fmtTime(m.end)}頃`)), el("div", { class: "l2" }, link(m.title, m.url))) });
-  for (const e of T.expandFcEvents(fcList, n - 2 * H, n + 7 * D))
+  for (const e of [...T.expandFcEvents(fcList, n - 2 * H, n + 7 * D), ...fcMilestones(n - 2 * H, n + 7 * D)])
     rows.push({ at: e.start, node: el("div", { class: "item" }, el("div", { class: "l1" }, el("span", { class: "tag fc" }, e.sample ? "FC(例)" : "FC"), el("span", {}, `${T.fmtDate(e.start)} ${e.allDay ? "" : T.fmtTime(e.start)}`), e.start > n && e.start - n < D ? el("span", { class: "soon" }, `あと${T.span(e.start - n, false)}`) : null), el("div", { class: "l2" }, e.title + (e.place ? ` @${e.place}` : ""))) });
   for (const e of lode.events) {
     if (e.open || e.start == null) continue;
@@ -562,6 +634,9 @@ function podMessages(n) {
   if (h.end - n <= D) msgs.push(h.kind === "entry" ? "報告:ハウジング抽選の応募は本日まで。" : "報告:抽選結果発表の最終日。当選者は本日中に購入手続きを。");
   const d = T.nextDaily(n) - n; if (d < H) msgs.push(`報告:デイリーリセットまで ${T.span(d, false)}。ルーレットの消化を推奨。`);
   const j = T.nextJumbo(n) - n; if (j < 3 * H) msgs.push(`報告:ジャンボくじ抽選まで ${T.span(j, false)}。`);
+  const ft = fcTimes();
+  if (ft && ft.target > n && ft.target - n < 3 * D) msgs.push(`報告:FCハウスの申込解禁まで ${T.span(ft.target - n, false)}。`);
+  if (ft && ft.target <= n && n - ft.target < 2 * D) msgs.push("報告:FCハウスの申し込みが可能になりました。");
   const fc = T.expandFcEvents(fcList, n, n + 6 * H)[0];
   if (fc) msgs.push(`通達:FC予定「${fc.title}」まで ${T.span(fc.start - n, false)}。`);
   const left = ck.items.daily.filter(it => ck.done[it.id] !== T.dailyKey(n)).length;
