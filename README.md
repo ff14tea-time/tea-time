@@ -51,6 +51,10 @@ GitHub Actions(`.github/workflows/pages.yml`)が30分ごとに動き、
 - `repeat` は `"weekly"`(毎週)か `"biweekly"`(隔週)。`until` で終了日
 - 最初に入っている2件は `"sample": true` の**例**です。不要なら消してください
 
+## FC設立日時(FCハウス申込のカウントダウン)
+
+`data/fc.json` の `founded`(FC設立日時・日本時間)と `houseEligibleHours`(申込可能になるまでの時間、既定720時間=30日)から、トップのカウントダウンとカレンダーの「FCハウス申込 解禁」を表示します。
+
 ## 通知の時刻を変えたいとき
 
 `scripts/notify-discord.mjs` の `SUMMARY_HOUR`(今日のまとめ、既定 8時)と `EVENING_HOUR`(抽選最終日の夜リマインド、既定 20時)を変更します。GitHub の定期実行は混雑時に数分〜十数分遅れることがあります。
