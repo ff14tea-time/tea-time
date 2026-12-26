@@ -1,0 +1,119 @@
+{
+  "updatedAt": 1798298022488,
+  "maintenance": [
+    {
+      "title": "コンパニオンアプリ メンテナンス作業のお知らせ(12/15)",
+      "start": 1797307200000,
+      "end": 1797328800000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/096c1c4c12b0d42cffd91e211402769efa8f754b",
+      "game": false
+    },
+    {
+      "title": "オンラインストア／モグステーション メンテナンス作業のお知らせ(12/17)",
+      "start": 1797490800000,
+      "end": 1797494400000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d60a6fc4d46e3e3e70570f42b89724dbd48c4250",
+      "game": false
+    },
+    {
+      "title": "コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18)",
+      "start": 1797580800000,
+      "end": 1797588000000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d5190b89d54b8d9012a4ca0f1dff5efe717ac881",
+      "game": false
+    },
+    {
+      "title": "アカウント管理システム メンテナンス作業のお知らせ(12/22)",
+      "start": 1797915600000,
+      "end": 1797922800000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/0a9a816531b7050d2413e4324e6a6d532ceacda0",
+      "game": false
+    },
+    {
+      "title": "[Primal] Hyperionワールド 緊急メンテナンス作業のお知らせ(12/25)",
+      "start": 1798182000000,
+      "end": 1798183800000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/4d75630d8e8c10917caa90db11b06451ddad2bca",
+      "game": true
+    }
+  ],
+  "events": [
+    {
+      "title": "「第95回 FFXIV PLL」1月8日（金）／9日（土）の2日間にわたって放送決定！",
+      "start": 1799334000000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/1a9b7dcb1f1855f5aec7e4407b97688130be09eb",
+      "open": false
+    },
+    {
+      "title": "「降神祭」1月1日（金）より開催！",
+      "start": 1798729200000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/173ed30671fe95af512fb4f7b797996544110f7d",
+      "open": false
+    },
+    {
+      "title": "FINAL FANTASY XIV Wedding で「白銀のワンダラー」発売記念試食フェアを開催！",
+      "start": 1798124400000,
+      "end": 1811775540000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/0d1a70d12e3ae3a0bcb9c66c6c0e77b58ab3d425",
+      "open": false
+    },
+    {
+      "title": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！",
+      "start": 1798729200000,
+      "end": 1809097140000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/2b440c21f72e86c3b84d826c2a85ff4e9bf6c9f0",
+      "open": false
+    },
+    {
+      "title": "「第49回 FFXIVコミュニティ放送」12月25日（金）放送決定！",
+      "start": 1798124400000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c039264f2f0fb39eeeff3a5e849b6c2c1805ef16",
+      "open": false
+    },
+    {
+      "title": "「ベンチマークでキャラメイク！ スクリーンショットキャンペーン」開催！",
+      "start": 1797519600000,
+      "end": 1799679540000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11",
+      "open": false
+    },
+    {
+      "title": "「FINAL FANTASY XIV GOODS SHOP AKIHABARA 」で、1stアニバーサリーキャンペーン開催！",
+      "start": 1798210800000,
+      "end": 1798383540000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4",
+      "open": false
+    },
+    {
+      "title": "「星芒祭」12月17日（木）より開催！",
+      "start": 1797433200000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/6b6cd310cc96f206f153e820323328eea4703eae",
+      "open": false
+    },
+    {
+      "title": "「闘獣練ランキング」シーズン2開幕！",
+      "start": null,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/67d84264c508966a45eff3f2a77ff6de8d60b03a",
+      "open": true
+    },
+    {
+      "title": "「FANTASIAN Neo Dimension」コラボレーションアイテム再販開始！",
+      "start": 1796371200000,
+      "end": 1806822000000,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/93d11516a58bdf79d5f624c1c834cf2e08a3fccd",
+      "open": false
+    },
+    {
+      "title": "「EVERCOLD 7-inch Vinyl Single」 予約開始！",
+      "start": 1802185200000,
+      "end": null,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9217f5b00f38e8d091bfc1b191b5eb49c1320909",
+      "open": false
+    }
+  ]
+}
